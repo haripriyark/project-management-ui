@@ -6,6 +6,7 @@ import { Projects } from './features/projects/projects';
 import { Tasks } from './features/tasks/tasks';
 import { Profile } from './features/profile/profile';
 import { authGuard } from './core/guards/auth-guard';
+import { guestGuard } from './core/guards/guest-guard';
 
 export const routes: Routes = [
     {
@@ -15,11 +16,13 @@ export const routes: Routes = [
     },
     {
         path: 'login',
-        component: Login
+        component: Login,
+        canActivate: [guestGuard]
     },
     {
         path: 'register',
-        component: Register
+        component: Register,
+        canActivate: [guestGuard]
     },
     {
         path: 'dashboard',
